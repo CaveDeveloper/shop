@@ -60,4 +60,6 @@ end
 
 gem "bundler-audit"
 
+gem "lograge"
+
 gem "solidus", "~> 4.5"
