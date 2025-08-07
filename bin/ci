@@ -1,4 +1,3 @@
-# bin/ci
 #!/usr/bin/env bash
 
 set -e
@@ -10,7 +9,7 @@ echo "[ bin/ci ] Running system tests"
 bin/rails test:system
 
 echo "[ bin/ci ] Analyzing code for security vulnerabilities."
-echo "[ bin/ci ] Output will be in tmp/brake-man.html, which"
+echo "[ bin/ci ] Output will be in tmp/brakeman.html, which"
 echo "[ bin/ci ] can be opened in your browser."
 bundle exec brakeman -q -o tmp/brakeman.html
 
@@ -21,7 +20,7 @@ bundle exec bundle audit check --update
 echo "[ bin/ci ] Analyzing Node modules"
 echo "[ bin/ci ] for security vulnerabilities"
 
-# Turn off auto-exitt on command failures
+# Turn off auto-exit on command failures
 # because yarn will exit nonzero and we need
 # to examine the result before deciding if we should exit
 
@@ -29,7 +28,7 @@ set +e
 yarn audit --level=moderate
 yarn_exit_code=$?
 set -e
-if [$yarn_exit_code -1t 4]; then
+if [ $yarn_exit_code -lt 4 ]; then
   echo "[ bin/ci ] Vulnerabilities were found, but only at"
   echo "[ bin/ci ] informational or low priority level"
   echo "[ bin/ci ] These do not need to be fixed, but you"
