@@ -1,24 +1,20 @@
-# README
+# Widgets - The App For Widgets
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Setup
+1. Pull the app from version control
+2. Make sure you have Postgres running
+3. `bin/setup`
 
-Things you may want to cover:
+## Running The App
+1. `bin/run`
 
-* Ruby version
+## Tests and CI
+1. `bin/ci` contains all the tests and checks for the app
+2. `tmp/test.log` will use the production loggig format
+    *not* the development one.
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Production
+* All runtime configuration should be suplied
+  in the UNIX environment
+* Rails logging uses lograge. `bin/setup help`
+  can tell you how to see this locally
