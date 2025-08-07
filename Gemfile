@@ -58,6 +58,6 @@ group :development do
   gem "web-console"
 end
 
-gem "bundle-audit"
+gem "bundler-audit"
 
 gem "solidus", "~> 4.5"
