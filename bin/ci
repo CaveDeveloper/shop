@@ -23,11 +23,13 @@ echo "[ bin/ci ] for security vulnerabilities"
 # Turn off auto-exit on command failures
 # because yarn will exit nonzero and we need
 # to examine the result before deciding if we should exit
-
 set +e
+
 yarn audit --level=moderate
 yarn_exit_code=$?
+
 set -e
+
 if [ $yarn_exit_code -lt 4 ]; then
   echo "[ bin/ci ] Vulnerabilities were found, but only at"
   echo "[ bin/ci ] informational or low priority level"
